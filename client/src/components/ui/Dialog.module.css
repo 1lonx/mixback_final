@@ -28,3 +28,31 @@
   justify-content: flex-end;
   gap: 8px;
 }
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog[open] {
+  animation: dialog-in 0.42s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+
+.dialog[open]::backdrop {
+  backdrop-filter: blur(3px);
+  animation: backdrop-in 0.3s ease-out;
+}

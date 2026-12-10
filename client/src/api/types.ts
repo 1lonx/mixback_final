@@ -1,6 +1,7 @@
 import type {
   Checklist,
   Comment,
+  Conversation,
   EngineerDetail,
   EngineerProfile,
   EngineersQuery,
@@ -107,6 +108,7 @@ export interface MixbackApi {
     review(id: string, input: ReviewInput): Promise<Review>;
   };
   messages: {
+    conversations(): Promise<Conversation[]>;
     list(orderId: string): Promise<Message[]>;
     send(orderId: string, input: MessageInput): Promise<Message>;
   };

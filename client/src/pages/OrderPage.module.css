@@ -141,3 +141,61 @@
     align-items: center;
   }
 }
+
+/* Шаги заказа: линия «заполняется» слева направо, текущий шаг пульсирует. */
+.step,
+.stepDone {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.step::before,
+.stepDone::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.stepDone::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--text);
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  animation: step-fill 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stepDone:nth-child(2)::after {
+  animation-delay: 0.15s;
+}
+.stepDone:nth-child(3)::after {
+  animation-delay: 0.3s;
+}
+.stepDone:nth-child(4)::after {
+  animation-delay: 0.45s;
+}
+
+.steps [aria-current='step']::before {
+  animation: step-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes step-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes step-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

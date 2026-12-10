@@ -1,0 +1,29 @@
+# Render Blueprint: бэкенд Mixback как Docker-сервис с постоянным диском (SQLite + загруженные аудио).
+# Фронтенд публикуется отдельно на GitHub Pages (см. .github/workflows/ci.yml).
+services:
+  - type: web
+    name: mixback-api
+    runtime: docker
+    dockerContext: ./server
+    dockerfilePath: ./server/Dockerfile
+    plan: starter # диск недоступен на free-плане: без него БД стирается при каждом деплое
+    healthCheckPath: /api/health
+    disk:
+      name: mixback-data
+      mountPath: /data
+      sizeGB: 2
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /data/mixback.db
+      - key: UPLOADS_DIR
+        value: /data/uploads
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SEED_DEMO
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false # https://<логин>.github.io — задаётся в панели Render
+      - key: LLM_API_KEY
+        sync: false # необязательно: без ключа чек-лист строится по правилам (см. LLM_BASE_URL, LLM_MODEL в server/.env.example)

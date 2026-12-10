@@ -149,6 +149,11 @@ export function CommentList({ versionId, userId, role, currentTime, onSeek }: Co
                 <div className={styles.body}>
                   <p className={styles.text}>{comment.text}</p>
                   <p className={styles.meta}>
+                    {comment.resolved && (
+                      <svg className={styles.check} viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8.5 6.5 12 13 4.5" />
+                      </svg>
+                    )}
                     {comment.authorName}
                     {mine && ' (вы)'}
                     {comment.resolved && ' · решено'}

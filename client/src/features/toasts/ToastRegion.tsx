@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { cx } from '../../lib/cx';
 import { dismissToast, selectToasts, type Toast } from './toastsSlice';
@@ -15,7 +15,10 @@ function ToastItem({ toast }: { toast: Toast }) {
   }, [dispatch, toast.id, toast.kind]);
 
   return (
-    <li className={cx(styles.toast, styles[toast.kind])}>
+    <li
+      className={cx(styles.toast, styles[toast.kind])}
+      style={{ '--life': `${LIFETIME_MS[toast.kind]}ms` } as CSSProperties}
+    >
       <span>{toast.message}</span>
       <button
         type="button"

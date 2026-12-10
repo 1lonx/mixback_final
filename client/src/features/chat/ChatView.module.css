@@ -77,3 +77,144 @@
 .composer > :first-child {
   align-self: stretch;
 }
+
+@keyframes bubble-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.96);
+  }
+}
+
+@keyframes bubble-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px) scale(0.96);
+  }
+}
+
+.bubble {
+  transform-origin: left bottom;
+  animation: bubble-in-left 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.mine .bubble {
+  transform-origin: right bottom;
+  animation-name: bubble-in-right;
+}
+
+/* Режим «мессенджер»: переписка занимает всю высоту панели */
+.messenger {
+  flex: 1;
+  gap: 0;
+  min-height: 0;
+}
+
+.messenger .note {
+  padding: 24px;
+  margin: auto;
+  text-align: center;
+}
+
+.messenger .log {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding: 16px;
+  mask-image: none;
+  background: var(--bg);
+}
+
+.messenger .list {
+  gap: 4px;
+}
+
+.messenger .bubble {
+  padding: 8px 12px;
+}
+
+.day {
+  align-self: center;
+  margin: 12px 0 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.day span {
+  padding: 3px 12px;
+  background: var(--panel-2);
+  border-radius: 999px;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.barRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.barInput {
+  flex: 1;
+  min-width: 0;
+  max-height: 140px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  resize: none;
+  background: var(--panel-2);
+  border: 1px solid transparent;
+  border-radius: 20px;
+}
+
+.barInput:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.barInput[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.barError {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+.sendBtn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--on-accent);
+  cursor: pointer;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  transition:
+    transform 0.15s,
+    opacity 0.2s;
+}
+
+.sendBtn:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.sendBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sendBtn:disabled {
+  cursor: default;
+  opacity: 0.35;
+}

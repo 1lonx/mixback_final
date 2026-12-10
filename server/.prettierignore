@@ -1,0 +1,5 @@
+dist
+coverage
+src/shared
+data
+package-lock.json

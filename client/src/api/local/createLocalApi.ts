@@ -32,6 +32,7 @@ import type {
   Comment,
   EngineerProfile,
   EngineerSummary,
+  Conversation,
   Message,
   Order,
   OrderAction,
@@ -1101,6 +1102,31 @@ export function createLocalApi(options: LocalApiOptions): MixbackApi {
     },
 
     messages: {
+      conversations: () =>
+        request((db): Conversation[] => {
+          const user = currentUser(db);
+          return db.orders
+            .filter((o) => o.clientId === user.id || o.engineerId === user.id)
+            .map((order): Conversation => {
+              const view = orderView(db, order, user.id);
+              const lastMessage =
+                db.messages
+                  .filter((m) => m.orderId === order.id)
+                  .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+                  .at(-1) ?? null;
+              return {
+                orderId: order.id,
+                serviceTitle: order.serviceTitle,
+                status: order.status,
+                peerId: view.side === 'client' ? order.engineerId : order.clientId,
+                peerName: view.side === 'client' ? view.engineerName : view.clientName,
+                lastMessage,
+                updatedAt: lastMessage?.createdAt ?? order.createdAt,
+              };
+            })
+            .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+        }),
+
       list: (orderId) =>
         request((db) => {
           const user = currentUser(db);

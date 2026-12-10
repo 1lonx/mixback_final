@@ -251,3 +251,15 @@ export interface Message {
   text: string;
   createdAt: string;
 }
+
+/** Диалог = переписка по одному заказу; собеседник — вторая сторона заказа. */
+export interface Conversation {
+  orderId: string;
+  serviceTitle: string;
+  status: OrderStatus;
+  peerId: string;
+  peerName: string;
+  lastMessage: Message | null;
+  /** Время последней активности: последнее сообщение или создание заказа. */
+  updatedAt: string;
+}

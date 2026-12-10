@@ -60,3 +60,32 @@
 .toast {
   animation: toast-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
+
+.toast {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Полоска оставшегося времени: transform-only, длительность задаётся из компонента. */
+.toast::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: currentcolor;
+  opacity: 0.28;
+  transform-origin: 0 50%;
+  animation: toast-life var(--life, 5s) linear forwards;
+}
+
+.toast:hover::after {
+  animation-play-state: paused;
+}
+
+@keyframes toast-life {
+  to {
+    transform: scaleX(0);
+  }
+}

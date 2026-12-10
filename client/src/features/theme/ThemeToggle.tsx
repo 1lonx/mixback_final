@@ -1,3 +1,4 @@
+import { withThemeTransition } from '../../lib/motion';
 import { setPreference, useThemePreference, type ThemePreference } from '../../lib/theme';
 import styles from './ThemeToggle.module.css';
 
@@ -42,8 +43,14 @@ export function ThemeToggle() {
     <button
       type="button"
       className={styles.toggle}
-      onClick={() => {
-        setPreference(NEXT[preference]);
+      onClick={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        withThemeTransition(
+          { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+          () => {
+            setPreference(NEXT[preference]);
+          },
+        );
       }}
       aria-label={`Тема: ${THEME_LABELS[preference]}. Переключить на: ${THEME_LABELS[NEXT[preference]]}`}
       title={`Тема: ${THEME_LABELS[preference]}`}

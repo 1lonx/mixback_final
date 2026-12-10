@@ -164,3 +164,46 @@
 .footerNav a {
   color: inherit;
 }
+
+/* Прогресс прокрутки: scaleX двигает GSAP ScrollTrigger. */
+.progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--focus), var(--accent));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.logoMark {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo:hover .logoMark {
+  transform: rotate(90deg) scale(1.15);
+}
+
+.navLink {
+  transition:
+    color 0.2s,
+    background-color 0.25s;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 999px;
+}

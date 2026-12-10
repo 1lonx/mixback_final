@@ -17,9 +17,10 @@ interface ChatPanelProps {
   orderId: string;
   currentUserId: string;
   readOnly: boolean;
+  variant?: 'card' | 'messenger';
 }
 
-export function ChatPanel({ orderId, currentUserId, readOnly }: ChatPanelProps) {
+export function ChatPanel({ orderId, currentUserId, readOnly, variant }: ChatPanelProps) {
   const dispatch = useAppDispatch();
   const messages = useAppSelector(selectMessages);
   const status = useAppSelector(selectMessagesStatus);
@@ -49,6 +50,7 @@ export function ChatPanel({ orderId, currentUserId, readOnly }: ChatPanelProps) 
       loading={status === 'loading' || status === 'idle'}
       loadError={status === 'failed' ? (error?.message ?? 'Не удалось загрузить переписку') : null}
       readOnly={readOnly}
+      variant={variant}
       onSend={send}
       onRetry={load}
     />

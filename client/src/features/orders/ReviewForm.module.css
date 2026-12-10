@@ -62,3 +62,24 @@
   font-size: 0.9rem;
   color: var(--danger);
 }
+
+@keyframes rating-pop {
+  40% {
+    transform: scale(1.5) rotate(-14deg);
+  }
+}
+
+.star {
+  display: inline-block;
+  transition:
+    color 0.12s,
+    transform 0.2s;
+}
+
+.star:hover {
+  transform: scale(1.18);
+}
+
+.star.on {
+  animation: rating-pop 0.4s ease-out;
+}

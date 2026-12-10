@@ -23,6 +23,7 @@ export function Button({
       className={buttonClassName({ variant, size, className })}
       disabled={disabled ?? loading}
       aria-busy={loading || undefined}
+      data-magnetic={variant === undefined || variant === 'primary' ? '' : undefined}
     >
       {loading && <Spinner size={16} label="" />}
       {children}

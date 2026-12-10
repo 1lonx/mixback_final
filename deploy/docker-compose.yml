@@ -1,0 +1,44 @@
+# Деплой на свой VPS: Caddy (HTTPS + статика фронта) + API с SQLite на постоянном томе.
+# Запуск: cd deploy && cp .env.example .env && nano .env && docker compose up -d --build
+services:
+  api:
+    build:
+      context: ../server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      DATABASE_PATH: /data/mixback.db
+      UPLOADS_DIR: /data/uploads
+      # фронт и API на одном origin, поэтому CORS нужен только для явных внешних клиентов
+      CORS_ORIGINS: https://${DOMAIN}
+      TRUST_PROXY: "1"
+      SEED_DEMO: ${SEED_DEMO:-true}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    volumes:
+      - mixback-data:/data
+    expose:
+      - "4000"
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  mixback-data:
+  caddy-data:
+  caddy-config:

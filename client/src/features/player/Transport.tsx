@@ -33,12 +33,23 @@ export function Transport({
         <Button variant="ghost" size="sm" onClick={() => controls.skip(-5)} aria-label="−5 с назад">
           −5 с
         </Button>
-        <Button onClick={controls.toggle} disabled={!ready} aria-pressed={playing}>
+        <Button
+          className={styles.play}
+          onClick={controls.toggle}
+          disabled={!ready}
+          aria-pressed={playing}
+        >
           {playing ? 'Пауза' : 'Играть'}
         </Button>
         <Button variant="ghost" size="sm" onClick={() => controls.skip(5)} aria-label="+5 с вперёд">
           +5 с
         </Button>
+        <span className={styles.eq} data-playing={playing} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
         <output className={styles.time} aria-label="Время">
           {formatTime(currentTime)} / {formatTime(duration)}
         </output>

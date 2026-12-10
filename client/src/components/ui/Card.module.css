@@ -18,3 +18,29 @@
   box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
 }
+
+/* Подсветка за курсором: --mx/--my выставляет usePointerEffects (только мышь, без reduced-motion). */
+.interactive {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.interactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--focus) 16%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.interactive:hover::before {
+  opacity: 1;
+}

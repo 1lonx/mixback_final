@@ -100,3 +100,27 @@
     padding: 24px 18px;
   }
 }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.heroBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eyebrow {
+  display: flex;
+  gap: 0.4em;
+  height: 1.5em;
+  overflow: hidden;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}

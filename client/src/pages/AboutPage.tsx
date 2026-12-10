@@ -84,6 +84,7 @@ function DemoControls() {
 
 export function AboutPage() {
   useDocumentTitle('О проекте');
+  const { mode } = useApi();
 
   return (
     <div className={styles.page}>
@@ -146,7 +147,7 @@ export function AboutPage() {
         </Card>
       </div>
 
-      <DemoControls />
+      {mode !== 'http' && <DemoControls />}
 
       <Card aria-labelledby="tech-title" className={styles.block}>
         <h2 id="tech-title">Технологии и источники</h2>

@@ -21,3 +21,17 @@
 .none {
   font-size: 0.9rem;
 }
+
+@keyframes star-pop {
+  40% {
+    transform: scale(1.45) rotate(-12deg);
+  }
+}
+
+.star {
+  display: inline-block;
+}
+
+.stars:hover .star {
+  animation: star-pop 0.5s ease-out;
+}

@@ -3,7 +3,10 @@ import { useAppSelector } from '../app/hooks';
 import { buttonClassName } from '../components/ui/buttonClassName';
 import { Card } from '../components/ui/Card';
 import { selectUser } from '../features/auth/authSlice';
+import { RotatingWord, WaveCanvas } from '../features/engineers/CatalogHero';
+import { useReveal, useScrollReveal } from '../lib/motion';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { useRef } from 'react';
 import styles from './HomePage.module.css';
 
 const FEATURES = [
@@ -35,35 +38,49 @@ const STEPS = [
 export function HomePage() {
   useDocumentTitle('Mixback — звукорежиссёры и правки на волне');
   const user = useAppSelector(selectUser);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const featuresRef = useRef<HTMLUListElement>(null);
+  const stepsRef = useRef<HTMLOListElement>(null);
+  const audienceRef = useRef<HTMLDivElement>(null);
+  useReveal(heroRef, '[data-hero]');
+  useScrollReveal(featuresRef, 'li');
+  useScrollReveal(stepsRef, 'li');
+  useScrollReveal(audienceRef, ':scope > *');
 
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
-        <h1>Сведение и мастеринг с правками прямо на волне</h1>
-        <p className={styles.lead}>
-          <strong>Mixback</strong> — биржа звукорежиссёров. Выбирайте исполнителя, слушайте его
-          работы, заказывайте сведение или мастеринг и обсуждайте правки на нужных секундах трека, а
-          не в бесконечной переписке.
-        </p>
-        <div className={styles.actions}>
-          <Link to="/engineers" className={buttonClassName()}>
-            Найти звукорежиссёра
-          </Link>
-          {user ? (
-            <Link to="/projects" className={buttonClassName({ variant: 'secondary' })}>
-              Мои проекты
+        <WaveCanvas />
+        <div className={styles.heroBody} ref={heroRef}>
+          <p className={styles.eyebrow} aria-hidden="true" data-hero>
+            Mixback · <RotatingWord />
+          </p>
+          <h1 data-hero>Сведение и мастеринг с правками прямо на волне</h1>
+          <p className={styles.lead} data-hero>
+            <strong>Mixback</strong> — биржа звукорежиссёров. Выбирайте исполнителя, слушайте его
+            работы, заказывайте сведение или мастеринг и обсуждайте правки на нужных секундах трека,
+            а не в бесконечной переписке.
+          </p>
+          <div className={styles.actions} data-hero>
+            <Link to="/engineers" className={buttonClassName()}>
+              Найти звукорежиссёра
             </Link>
-          ) : (
-            <Link to="/login" className={buttonClassName({ variant: 'secondary' })}>
-              Войти или зарегистрироваться
-            </Link>
-          )}
+            {user ? (
+              <Link to="/projects" className={buttonClassName({ variant: 'secondary' })}>
+                Мои проекты
+              </Link>
+            ) : (
+              <Link to="/login" className={buttonClassName({ variant: 'secondary' })}>
+                Войти или зарегистрироваться
+              </Link>
+            )}
+          </div>
         </div>
       </header>
 
       <section aria-labelledby="features-title" className={styles.section}>
         <h2 id="features-title">Что умеет Mixback</h2>
-        <ul className={styles.features}>
+        <ul className={styles.features} ref={featuresRef}>
           {FEATURES.map((feature) => (
             <li key={feature.title}>
               <Card className={styles.feature}>
@@ -77,7 +94,7 @@ export function HomePage() {
 
       <section aria-labelledby="steps-title" className={styles.section}>
         <h2 id="steps-title">Как это работает</h2>
-        <ol className={styles.steps}>
+        <ol className={styles.steps} ref={stepsRef}>
           {STEPS.map(([title, text], index) => (
             <li key={title}>
               <span className={styles.number} aria-hidden="true">
@@ -92,7 +109,7 @@ export function HomePage() {
 
       <section aria-labelledby="audience-title" className={styles.section}>
         <h2 id="audience-title">Для кого</h2>
-        <div className={styles.audience}>
+        <div className={styles.audience} ref={audienceRef}>
           <Card className={styles.feature}>
             <h3>Артистам и авторам</h3>
             <p className={styles.muted}>

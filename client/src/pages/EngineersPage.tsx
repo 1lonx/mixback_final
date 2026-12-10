@@ -14,6 +14,7 @@ import {
   selectCatalogStatus,
   selectPublishedCount,
 } from '../features/engineers/catalogSlice';
+import { CatalogHero } from '../features/engineers/CatalogHero';
 import { EngineerCard } from '../features/engineers/EngineerCard';
 import { EngineerFilters } from '../features/engineers/EngineerFilters';
 import {
@@ -23,7 +24,7 @@ import {
   toEngineersParams,
 } from '../features/engineers/query';
 import { pluralize } from '../lib/format';
-import { useReveal } from '../lib/motion';
+import { useReveal, useScrollReveal } from '../lib/motion';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import type { EngineersQuery } from '../types/domain';
 import styles from './EngineersPage.module.css';
@@ -79,6 +80,8 @@ export function EngineersPage() {
 
   const filtered = hasActiveEngineerFilters(query);
   const gridRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLOListElement>(null);
+  useScrollReveal(stepsRef, 'li', [user === null]);
   useReveal(gridRef, 'li', [status === 'succeeded']);
   const showSkeleton = status === 'loading' && engineers.length === 0;
 
@@ -134,24 +137,26 @@ export function EngineersPage() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.head}>
-        <div className={styles.intro}>
-          <h1>Найдите звукорежиссёра</h1>
-          <p className={styles.lead}>
-            Послушайте работы, выберите услугу с понятной ценой и сроком — и обсуждайте правки прямо
-            на волне вашего трека.
-          </p>
-        </div>
-        <Link
-          to={user ? '/profile/engineer' : '/login'}
-          className={buttonClassName({ variant: 'secondary' })}
-        >
-          {user ? 'Моя анкета звукорежиссёра' : 'Стать звукорежиссёром'}
-        </Link>
-      </header>
+      <CatalogHero>
+        <header className={styles.head}>
+          <div className={styles.intro}>
+            <h1>Найдите звукорежиссёра</h1>
+            <p className={styles.lead}>
+              Послушайте работы, выберите услугу с понятной ценой и сроком — и обсуждайте правки
+              прямо на волне вашего трека.
+            </p>
+          </div>
+          <Link
+            to={user ? '/profile/engineer' : '/login'}
+            className={buttonClassName({ variant: 'secondary' })}
+          >
+            {user ? 'Моя анкета звукорежиссёра' : 'Стать звукорежиссёром'}
+          </Link>
+        </header>
+      </CatalogHero>
 
       {!user && (
-        <ol className={styles.steps} aria-label="Как это работает">
+        <ol className={styles.steps} aria-label="Как это работает" ref={stepsRef}>
           <li>
             <strong>1. Выберите</strong>
             <span>Послушайте работы и сравните цены, сроки и отзывы.</span>

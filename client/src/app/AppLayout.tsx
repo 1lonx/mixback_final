@@ -2,9 +2,17 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { buttonClassName } from '../components/ui/buttonClassName';
 import { logout, restoreSession, selectUser } from '../features/auth/authSlice';
+import { selectUnreadCount } from '../features/messenger/conversationsSlice';
+import { useMessengerSync } from '../features/messenger/useMessengerSync';
 import { ThemeToggle } from '../features/theme/ThemeToggle';
 import { ToastRegion } from '../features/toasts/ToastRegion';
-import { gsap, prefersReducedMotion, useGSAP } from '../lib/motion';
+import {
+  gsap,
+  prefersReducedMotion,
+  useGSAP,
+  usePointerEffects,
+  useScrollProgress,
+} from '../lib/motion';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { UserMenu } from './UserMenu';
 import styles from './AppLayout.module.css';
@@ -16,20 +24,25 @@ export function AppLayout() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const user = useAppSelector(selectUser);
+  const unreadCount = useAppSelector(selectUnreadCount);
+  useMessengerSync();
 
   useEffect(() => {
     void dispatch(restoreSession());
   }, [dispatch]);
 
   const mainRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  useScrollProgress(progressRef);
+  usePointerEffects();
   const { pathname } = useLocation();
   useGSAP(
     () => {
       if (prefersReducedMotion() || !mainRef.current) return;
       gsap.fromTo(
         mainRef.current,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'opacity,transform' },
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out', clearProps: 'opacity,transform' },
       );
     },
     { dependencies: [pathname] },
@@ -45,6 +58,7 @@ export function AppLayout() {
       <a href="#main" className={styles.skip}>
         Перейти к содержимому
       </a>
+      <div className={styles.progress} ref={progressRef} aria-hidden="true" />
       <header className={styles.header}>
         <div className={styles.bar}>
           <Link to="/" className={styles.logo} aria-label="Mixback — на главную">
@@ -57,6 +71,18 @@ export function AppLayout() {
             </NavLink>
             {user && (
               <>
+                <NavLink to="/messages" className={navClass}>
+                  Сообщения
+                  {unreadCount > 0 && (
+                    <span
+                      className={styles.badge}
+                      role="img"
+                      aria-label={`Непрочитанных диалогов: ${unreadCount}`}
+                    >
+                      {unreadCount}
+                    </span>
+                  )}
+                </NavLink>
                 <NavLink to="/orders" className={navClass}>
                   Заказы
                 </NavLink>

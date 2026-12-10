@@ -38,6 +38,18 @@ export const appRoutes: RouteObject[] = [
             lazy: async () => ({ Component: (await import('../pages/ProjectsPage')).ProjectsPage }),
           },
           {
+            path: 'messages',
+            lazy: async () => ({
+              Component: (await import('../pages/MessengerPage')).MessengerPage,
+            }),
+          },
+          {
+            path: 'messages/:orderId',
+            lazy: async () => ({
+              Component: (await import('../pages/MessengerPage')).MessengerPage,
+            }),
+          },
+          {
             path: 'orders',
             lazy: async () => ({ Component: (await import('../pages/OrdersPage')).OrdersPage }),
           },

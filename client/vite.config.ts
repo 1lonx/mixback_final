@@ -3,18 +3,29 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-export const CONTENT_SECURITY_POLICY = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "media-src 'self' blob:",
-  "connect-src 'self' blob:",
-  "font-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join('; ');
+/** Origin внешнего API из VITE_API_URL (для относительного `/api` — пусто: тот же origin). */
+export function apiOrigin(apiUrl: string | undefined): string | null {
+  return apiUrl && /^https?:\/\//.test(apiUrl) ? new URL(apiUrl).origin : null;
+}
+
+export function buildCsp(apiUrl?: string): string {
+  const api = apiOrigin(apiUrl);
+  const extra = api ? ` ${api}` : '';
+  return [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob:${extra}`,
+    "media-src 'self' blob:",
+    `connect-src 'self' blob:${extra}`,
+    "font-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ');
+}
+
+export const CONTENT_SECURITY_POLICY = buildCsp(process.env.VITE_API_URL);
 
 function cspPlugin(): Plugin {
   return {
@@ -37,6 +48,10 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   css: { modules: { localsConvention: 'camelCase' } },
+  server: {
+    // Для разработки: VITE_API_URL=/api — запросы идут через этот proxy, CORS не нужен.
+    proxy: { '/api': { target: 'http://127.0.0.1:4000', changeOrigin: true } },
+  },
   build: {
     sourcemap: true,
   },

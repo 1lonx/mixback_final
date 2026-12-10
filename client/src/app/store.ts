@@ -7,6 +7,7 @@ import {
 import type { MixbackApi } from '../api/types';
 import authReducer, { deleteAccount, logout } from '../features/auth/authSlice';
 import messagesReducer from '../features/chat/messagesSlice';
+import conversationsReducer from '../features/messenger/conversationsSlice';
 import checklistReducer from '../features/checklist/checklistSlice';
 import commentsReducer from '../features/comments/commentsSlice';
 import catalogReducer from '../features/engineers/catalogSlice';
@@ -32,6 +33,7 @@ const appReducer = combineReducers({
   orders: ordersReducer,
   order: orderReducer,
   messages: messagesReducer,
+  conversations: conversationsReducer,
   toasts: toastsReducer,
 });
 

@@ -1,5 +1,6 @@
 # Заголовки безопасности для хостингов с поддержкой файла _headers (Netlify, Cloudflare Pages).
 # GitHub Pages их не применяет — там работает только CSP из <meta> (см. vite.config.ts).
+# При работе с внешним API добавьте его origin в connect-src и img-src (в <meta> это делает сборка по VITE_API_URL).
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff

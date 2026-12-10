@@ -60,7 +60,11 @@ export function createFakeApi(): Deep<MixbackApi> {
       act: unset('orders.act'),
       review: unset('orders.review'),
     },
-    messages: { list: unset('messages.list'), send: unset('messages.send') },
+    messages: {
+      conversations: unset('messages.conversations'),
+      list: unset('messages.list'),
+      send: unset('messages.send'),
+    },
   };
 }
 
